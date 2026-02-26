@@ -20,6 +20,11 @@ gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
 
+# Sidekiq for background job processing
+gem "sidekiq", "~> 7.0"
+gem "redis", "~> 5.0"
+gem "connection_pool", "~> 2.4.1"
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
@@ -45,3 +50,5 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 end
+
+gem "sidekiq-cron", "~> 2.3"

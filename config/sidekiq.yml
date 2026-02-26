@@ -1,0 +1,5 @@
+:concurrency: 10
+:queues:
+  - [scheduler, 3]      # High weight — scheduling is critical
+  - [default, 2]        # Job execution
+  - [maintenance, 1]    # Cleanup and monitoring

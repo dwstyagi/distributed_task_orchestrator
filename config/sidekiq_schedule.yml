@@ -1,0 +1,19 @@
+scheduler:
+  cron: "*/5 * * * * *"   # Every 5 seconds
+  class: SchedulerWorker
+  queue: scheduler
+
+heartbeat_monitor:
+  cron: "*/15 * * * * *"  # Every 15 seconds
+  class: HeartbeatMonitorWorker
+  queue: maintenance
+
+concurrency_cleanup:
+  cron: "*/30 * * * * *"  # Every 30 seconds
+  class: ConcurrencyCleanupWorker
+  queue: maintenance
+
+retry_scheduler:
+  cron: "*/10 * * * * *"  # Every 10 seconds
+  class: RetrySchedulerWorker
+  queue: maintenance
